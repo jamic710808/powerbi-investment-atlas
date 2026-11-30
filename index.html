@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PowerBI上市公司投資分析｜零基礎圖解</title><style>
+:root{--paper:#fffaf0;--bg:#ede4d4;--ink:#222d29;--muted:#4b5e53;--green:#184e41;--red:#933d2c;--line:#d0bfa5}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif}a{color:var(--green)}button,select{font:inherit;color:inherit}button{cursor:pointer}img,video{max-width:100%;display:block}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c15b32;outline-offset:3px}main,nav>div{max-width:1160px;margin:auto;padding:0 22px}nav{background:var(--paper);border-bottom:1px solid var(--line)}nav>div{display:flex;gap:12px 23px;flex-wrap:wrap;padding-block:13px}nav a{text-decoration:none;font-weight:700}.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;margin:24px 0 34px;padding:36px;background:#203a31;color:white;border-radius:22px}.hero img{border:5px solid #dabd8e;border-radius:12px}.hero a{color:#ffe8be}h1,h2{line-height:1.16;font-family:Georgia,"Noto Serif TC","PMingLiU",serif}h1{font-size:clamp(32px,5vw,60px);margin:.2em 0}h2{font-size:clamp(29px,4vw,43px);margin:.15em 0 .55em}h3{line-height:1.3}section{margin:40px 0}article,.box,details{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}.flow{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.node,.chip,.tabs a,summary{font-weight:700}.node{display:block;background:#dce9dc;padding:9px 13px;border-radius:9px}.arrow{color:var(--red);font-weight:bold}.grid,.lesson,.videos{display:grid;grid-template-columns:1fr 1fr;gap:17px}.lesson{grid-template-columns:1.55fr 1fr;align-items:start}.lesson figure{margin:0}.lesson .figure-button{border:0;background:none;padding:0;display:block;width:100%;text-align:left}.lesson img{border:1px solid var(--line);border-radius:10px;width:100%}figcaption,small,.muted{color:var(--muted)}.chapter{color:var(--red);font-weight:800}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}.tabs a,.chip{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 10px;text-decoration:none}.chip:hover,.tabs a:hover{background:#dce9dc}details{padding:10px 13px}summary{cursor:pointer}pre{overflow:auto;font:13px/1.5 Consolas,monospace;background:#21372e;color:#fff4d8;padding:12px;border-radius:8px}code{overflow-wrap:anywhere}dl{margin:.3em 0}dt{font-weight:800}dd{margin:0 0 .5em}.lab svg{display:block;width:100%;background:#fff;border-radius:12px}.lab label{display:inline-flex;gap:8px;margin:8px 16px 8px 0;align-items:center}.lab output{display:block;font-weight:800;color:var(--red)}dialog{max-width:min(95vw,1200px);border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--paper)}dialog::backdrop{background:#19241edc}dialog img{max-height:80vh;object-fit:contain}iframe{width:100%;aspect-ratio:16/10;border:1px solid var(--line);border-radius:12px}.video{width:100%;aspect-ratio:16/9;background:#203a31;border-radius:10px}.credit{padding-bottom:45px}mark{background:#ffe2a8;color:#3d2d1e} .model-row{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}@media(max-width:740px){.hero,.grid,.lesson,.videos{grid-template-columns:1fr}.hero{padding:22px}main,nav>div{padding-inline:13px}.box,article{padding:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><body>
+<nav aria-label="教材導覽"><div><a href="#start">入門</a><a href="#pages">報表八頁</a><a href="#lab">動手比較</a><a href="#tech">技術拆解</a><a href="#films">兩部影片</a><a href="#live">線上報表</a></div></nav>
+<main><header class="hero" id="start"><div><p>零基礎圖解教材</p><h1>PowerBI上市公司投資分析</h1><p>股價漲了，值得追問什麼？選一家公司，從價格追到風險、估值、分紅和現金流。</p><a href="#pages">先看實際報表畫面 ↓</a></div><img src="media/page-1.png" width="1100" height="619" alt="Power BI Desktop 實際擷取的報表首頁"></header>
+<section aria-labelledby="path"><h2 id="path">一次只問一個問題</h2><div class="box"><div class="flow"><span class="node">① 選公司與期間</span><span class="arrow">→</span><span class="node">② 核對價格與風險</span><span class="arrow">→</span><span class="node">③ 查估值與事件</span><span class="arrow">→</span><span class="node">④ 回到財報找證據</span></div><p>想像一張研究桌。圖表是攤開的證據，切片器像你挑選哪一疊資料。實際上，切片器會改變報表的篩選情境，度量值依自己的 DAX 定義重新計算。</p></div></section>
+<section id="pages"><h2>八頁報表怎麼讀</h2><p>每張都是 Desktop 的實際畫布，點圖可放大。畫面沿用中際旭創當時的選取條件。</p><div class="tabs" aria-label="八頁索引"><a href="#p1">1 首頁</a><a href="#p2">2 投資總覽</a><a href="#p3">3 股價表現</a><a href="#p4">4 收益與風險</a><a href="#p5">5 估值與同行</a><a href="#p6">6 分紅與公告</a><a href="#p7">7 指數基準比較</a><a href="#p8">8 基本面質量</a></div><article id="p1"><p class="chapter">01 ／ 首頁</p><h3>先選要研究的公司</h3><div class="lesson"><figure><button type="button" class="figure-button" aria-label="放大首頁截圖"><img src="media/page-1.png" width="1100" height="619" loading="lazy" alt="Power BI Desktop 實際畫面，首頁"></button><figcaption>點圖放大</figcaption></figure><div><div class="flow"><span class="node">選公司</span><span class="arrow">→</span><span class="node">看四張速覽卡</span><span class="arrow">→</span><span class="node">進入投資總覽</span></div><p><b>何時用</b>　研究開始前，先確認研究對象與資料日期。</p><p><b>讀到什麼</b>　公司、最新收盤、近三年收益、近三年最大回撤、每股累計派息</p><p><b>先核對</b>　最新收盤與三年指標依個股最新交易日。派息另受其篩選範圍影響。</p><details><summary>公式與呼叫邏輯</summary><p><code>Dashboard 首頁四項指標</code> 以 <code>HASONEVALUE</code> 檢查是否選了單一公司，再將度量值組成 HTML，由自訂視覺顯示。</p><pre><code>&#x27;Dashboard 首頁四項指標&#x27; =
+			VAR _single = HASONEVALUE(&#x27;維度_上市公司&#x27;[公司鍵])
+			VAR _company = SELECTEDVALUE(&#x27;維度_上市公司&#x27;[公司名稱], &quot;&quot;)
+			VAR _safe = SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(_company, &quot;&amp;&quot;, &quot;&amp;amp;&quot;), &quot;&lt;&quot;, &quot;&amp;lt;&quot;), &quot;&gt;&quot;, &quot;&amp;gt;&quot;)
+			VAR _close = [股價_最新收盤價]
+			VAR _return = [股價_最近三年收益率]
+			VAR _drawdown = [股價_最近三年最大回撤]
+			VAR _dividend = [分紅_每股累計現金分紅]
+			VAR _card0 =
+			    &quot;&lt;article class=&#x27;hc-card&#x27;&gt;&lt;div class=&#x27;hc-label&#x27;&gt;最新收盤價&lt;/div&gt;&lt;div class=&#x27;hc-value&#x27;&gt;&quot; &amp;
+			    IF(ISBLANK(_close), &quot;—&quot;, FORMAT(_close, &quot;#,##0.00&quot;)) &amp;
+			    &quot;&lt;span class=&#x27;hc-unit&#x27;&gt;元&lt;/span&gt;&lt;/div&gt;&lt;/article&gt;&quot;
+			VAR _card1 =
+			    &quot;&lt;article class=&#x27;hc-card&#x27;&gt;&lt;div class=&#x27;hc-label&#x27;&gt;最近三年收益率&lt;/div&gt;&lt;div class=&#x27;hc-value&#x27;&gt;&quot; &amp;
+			    IF(ISBLANK(_return), &quot;—&quot;, FORMAT(_return, &quot;+0.0%;-0.0%;0.0%&quot;)) &amp;
+			    &quot;&lt;/div&gt;&lt;/article&gt;&quot;
+			VAR _card2 =
+			    &quot;&lt;article class=&#x27;hc-card&#x27;&gt;&lt;div class=&#x27;hc-label&#x27;&gt;最近三年最大回撤&lt;/div&gt;&lt;div class=&#x27;hc-value&#x27;&gt;&quot; &amp;
+			    IF(ISBLANK(_drawdown), &quot;—&quot;, FORMAT(_drawdown, &quot;0.0%&quot;)) &amp;
+			    &quot;&lt;/div&gt;&lt;/article&gt;&quot;
+			VAR _card3 =
+			    &quot;&lt;article class=&#x27;hc-card&#x27;&gt;&lt;div class=&#x27;hc-label&#x27;&gt;累計分紅&lt;/div&gt;&lt;div class=&#x27;hc-value&#x27;&gt;&quot; &amp;
+			    IF(ISBLANK(_dividend), &quot;—&quot;, FORMAT(_dividend, &quot;#,##0.0000&quot;)) &amp;
+			    &quot;&lt;span class=&#x27;hc-unit&#x27;&gt;元/股&lt;/span&gt;&lt;/div&gt;&lt;/article&gt;&quot;
+			RETURN
+			    &quot;&lt;style&gt;.hc{font-family:Segoe UI,Microsoft YaHei,sans-serif;color:#282522;padding:0 4px;box-sizing:border-box}.hc-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}.hc-company{font-size:16px;color:#405979}.hc-period{font-size:12px;color:#716D67}.hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}.hc-card{padding:12px 17px 10px;background:rgba(255,252,246,.28);border:1px solid #E4E1DB;border-radius:4px;min-height:112px;box-sizing:border-box;animation:hc-in .9s both}.hc-card:nth-child(2){animation-delay:.12s}.hc-card:nth-child(3){animation-delay:.24s}.hc-card:nth-child(4){animation-delay:.36s}.hc-label{font-size:14px;color:#716D67}.hc-value{font-size:28px;font-weight:400;line-height:1.15;margin-top:5px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.hc-unit{font-size:13px;color:#716D67;margin-left:7px;letter-spacing:0}.hc-empty{height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px dashed #C4A24A;color:#716D67;background:rgba(255,252,246,.35)}.hc-empty b{font-weight:400;font-size:24px;margin-bottom:15px}@keyframes hc-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.hc-card{animation:none}}&lt;/style&gt;&quot; &amp;
+			    IF(
+			        NOT _single,
+			        &quot;&lt;div class=&#x27;hc-empty&#x27;&gt;&lt;b&gt;請選擇一家上市公司&lt;/b&gt;&lt;span&gt;選擇後檢視該公司的行情、回報、回撤與分紅概況&lt;/span&gt;&lt;/div&gt;&quot;,
+			        &quot;&lt;section class=&#x27;hc&#x27;&gt;&lt;div class=&#x27;hc-head&#x27;&gt;&lt;!-- PowerBI星球 --&gt;&lt;span class=&#x27;hc-company&#x27;&gt;&quot; &amp; _safe &amp;
+			        &quot;&lt;/span&gt;&lt;span class=&#x27;hc-period&#x27;&gt;行情截至 &quot; &amp; COALESCE(FORMAT([資料_行情最新日期], &quot;yyyy-MM-dd&quot;), &quot;暫無&quot;) &amp; &quot;&lt;/span&gt;&lt;/div&gt;&lt;div class=&#x27;hc-grid&#x27;&gt;&quot; &amp;
+			        _card0 &amp; _card1 &amp; _card2 &amp; _card3 &amp; &quot;&lt;/div&gt;&lt;/section&gt;&quot;
+			    )</code></pre></details></div></div></article><article id="p2"><p class="chapter">02 ／ 投資總覽</p><h3>一眼找出值得追問的地方</h3><div class="lesson"><figure><button type="button" class="figure-button" aria-label="放大投資總覽截圖"><img src="media/page-2.png" width="1100" height="619" loading="lazy" alt="Power BI Desktop 實際畫面，投資總覽"></button><figcaption>點圖放大</figcaption></figure><div><div class="flow"><span class="node">四張 KPI</span><span class="arrow">→</span><span class="node">個股與基準</span><span class="arrow">→</span><span class="node">PE 走勢</span><span class="arrow">→</span><span class="node">投資洞察</span></div><p><b>何時用</b>　第一次看公司，先挑一個假設，例如股價上漲時盈利是否同步成長。</p><p><b>讀到什麼</b>　期末 PE TTM、共同區間最大回撤、近十二月股息率、滾動四季 ROE</p><p><b>先核對</b>　總覽採滬深 300 全收益 H00300。比較日須同時有個股與指數資料。</p><details><summary>公式與呼叫邏輯</summary><p><code>投資_總覽滬深300共同起始日</code> 用 <code>INTERSECT</code> 取共同交易日，再以 <code>MINX</code> 選共同起點。</p><pre><code>投資_總覽滬深300共同起始日 =
+			VAR SelectedDates = ALLSELECTED(&#x27;維度_日期&#x27;[報告日期])
+			VAR StockDays =
+			    CALCULATETABLE(
+			        VALUES(&#x27;事實_個股日行情&#x27;[交易日期]),
+			        REMOVEFILTERS(&#x27;事實_個股日行情&#x27;[交易日期]),
+			        SelectedDates,
+			        &#x27;事實_個股日行情&#x27;[後復權收盤價] &gt; 0
+			    )
+			VAR IndexDays =
+			    CALCULATETABLE(
+			        VALUES(&#x27;事實_指數日行情&#x27;[交易日期]),
+			        REMOVEFILTERS(&#x27;事實_指數日行情&#x27;[交易日期]),
+			        SelectedDates,
+			        REMOVEFILTERS(&#x27;維度_市場指數&#x27;),
+			        &#x27;維度_市場指數&#x27;[指數鍵] = &quot;H00300&quot;,
+			        &#x27;事實_指數日行情&#x27;[收盤點位] &gt; 0
+			    )
+			VAR CommonDays = INTERSECT(StockDays, IndexDays)
+			RETURN
+			    IF(
+			        HASONEVALUE(&#x27;維度_上市公司&#x27;[公司鍵]),
+			        MINX(CommonDays, &#x27;事實_個股日行情&#x27;[交易日期])
+			    )</code></pre></details></div></div></article><article id="p3"><p class="chapter">03 ／ 股價表現</p><h3>成交價和用來比較的價格</h3><div class="lesson"><figure><button type="button" class="figure-button" aria-label="放大股價表現截圖"><img src="media/page-3.png" width="1100" height="619" loading="lazy" alt="Power BI Desktop 實際畫面，股價表現"></button><figcaption>點圖放大</figcaption></figure><div><div class="flow"><span class="node">切換復權</span><span class="arrow">→</span><span class="node">看 K 線與成交量</span><span class="arrow">→</span><span class="node">核對四張卡</span></div><p><b>何時用</b>　追查放量或跨除權息的股價走勢。K 線一根含開、高、低、收。</p><p><b>讀到什麼</b>　期末原始收盤、年初至今、距 52 週高點、當日量 ÷ 前 20 日均量</p><p><b>先核對</b>　中際旭創截圖首頁 516.15 元截至 11/27，股價頁 393.20 元對應 11/20。年初至今用去年末最後交易日。</p><details><summary>公式與呼叫邏輯</summary><p><code>行情_成交量較前20日均量</code> 使用 <code>TOPN</code> 取前 20 個交易日，再求均量並計算倍數。</p><pre><code>行情_成交量較前20日均量 =
+			VAR EndDate = [資料_行情最新日期]
+			VAR PriorDays =
+			    CALCULATETABLE(
+			        TOPN(20, VALUES(&#x27;事實_個股日行情&#x27;[交易日期]), &#x27;事實_個股日行情&#x27;[交易日期], DESC),
+			        REMOVEFILTERS(&#x27;維度_日期&#x27;), &#x27;事實_個股日行情&#x27;[交易日期] &lt; EndDate)
+			VAR PriorVolumes =
+			    ADDCOLUMNS(PriorDays, &quot;@Volume&quot;,
+			        VAR TradingDate = &#x27;事實_個股日行情&#x27;[交易日期]
+			        RETURN CALCULATE([成交_當日成交量], REMOVEFILTERS(&#x27;維度_日期&#x27;), &#x27;事實_個股日行情&#x27;[交易日期] = TradingDate))
+			VAR EndVolume = CALCULATE([成交_當日成交量], REMOVEFILTERS(&#x27;維度_日期&#x27;), &#x27;事實_個股日行情&#x27;[交易日期] = EndDate)
+			RETURN IF(HASONEVALUE(&#x27;維度_上市公司&#x27;[公司鍵]) &amp;&amp; NOT ISBLANK(EndDate)
+			    &amp;&amp; COUNTX(PriorVolumes, [@Volume]) = 20 &amp;&amp; NOT ISBLANK(EndVolume),
+			    DIVIDE(EndVolume, AVERAGEX(PriorVolumes, [@Volume])))</code></pre></details></div></div></article><article id="p4"><p class="chapter">04 ／ 收益與風險</p><h3>上漲的路上也可能跌得很深</h3><div class="lesson"><figure><button type="button" class="figure-button" aria-label="放大收益與風險截圖"><img src="media/page-4.png" width="1100" height="619" loading="lazy" alt="Power BI Desktop 實際畫面，收益與風險"></button><figcaption>點圖放大</figcaption></figure><div><div class="flow"><span class="node">後復權價格</span><span class="arrow">→</span><span class="node">找截至當日的高點</span><span class="arrow">→</span><span class="node">量跌幅與日數</span></div><p><b>何時用</b>　評估持有期間的下跌幅度、波動與時間。</p><p><b>讀到什麼</b>　日收益、回撤軌跡、年度最大回撤、波動率、收漲比例、離高點日數</p><p><b>先核對</b>　回撤 = 當日價 ÷ 截至當日高點 − 1。年化波動率用樣本標準差 × √252，至少 20 筆日收益。</p><details><summary>公式與呼叫邏輯</summary><p><code>股價_最大回撤</code> 以 <code>ADDCOLUMNS</code> 建立價格與高點，再用 <code>MINX</code> 取最深跌幅。</p><pre><code>股價_最大回撤 =
+			VAR TradingDates = CALCULATETABLE(VALUES(&#x27;事實_個股日行情&#x27;[交易日期]), ALLSELECTED(&#x27;維度_日期&#x27;[報告日期]))
+			VAR Prices = ADDCOLUMNS(TradingDates, &quot;__Close&quot;, CALCULATE(MAX(&#x27;事實_個股日行情&#x27;[後復權收盤價])))
+			VAR Peaks = ADDCOLUMNS(Prices, &quot;__Peak&quot;, VAR CurrentDate = [交易日期] RETURN MAXX(FILTER(Prices, [交易日期] &lt;= CurrentDate), [__Close]))
+			RETURN IF(HASONEVALUE(&#x27;維度_上市公司&#x27;[公司鍵]), MINX(Peaks, DIVIDE([__Close] - [__Peak], [__Peak])))</code></pre></details></div></div></article><article id="p5"><p class="chapter">05 ／ 估值與同行</p><h3>價格相對獲利、淨值和營收</h3><div class="lesson"><figure><button type="button" class="figure-button" aria-label="放大估值與同行截圖"><img src="media/page-5.png" width="1100" height="619" loading="lazy" alt="Power BI Desktop 實際畫面，估值與同行"></button><figcaption>點圖放大</figcaption></figure><div><div class="flow"><span class="node">看個股三種倍數</span><span class="arrow">→</span><span class="node">看歷史 PE 分位</span><span class="arrow">→</span><span class="node">對齊同行日期</span></div><p><b>何時用</b>　判斷倍數在自身歷史的位置，或比較相似業務公司的同日倍數。</p><p><b>讀到什麼</b>　PE TTM、PB MRQ、PS TTM、歷史分位及同行三張柱狀圖</p><p><b>先核對</b>　近四年 PE 分位只採正 PE 且至少 60 筆。截圖日期篩選到 11/21，標示同行比較日 11/27，三張同行圖在該畫面空白。</p><details><summary>公式與呼叫邏輯</summary><p><code>估值_PE歷史分位</code> 用 <code>CALCULATETABLE</code> 取歷史樣本，再用符合門檻的筆數除以有效樣本數。</p><pre><code>估值_PE歷史分位 =
+			VAR AsOf = [日估值_日期]
+			VAR CurrentMultiple = [日估值_PE]
+			VAR History = CALCULATETABLE(SELECTCOLUMNS(&#x27;事實_日度估值&#x27;, &quot;@Multiple&quot;, &#x27;事實_日度估值&#x27;[PE_TTM]), REMOVEFILTERS(&#x27;維度_日期&#x27;), &#x27;事實_日度估值&#x27;[本公司]=TRUE(), &#x27;事實_日度估值&#x27;[交易日期]&gt;EDATE(AsOf,-48) &amp;&amp; &#x27;事實_日度估值&#x27;[交易日期]&lt;=AsOf, &#x27;事實_日度估值&#x27;[PE_TTM]&gt;0)
+			RETURN IF(NOT ISBLANK(CurrentMultiple) &amp;&amp; COUNTROWS(History)&gt;=60, DIVIDE(COUNTROWS(FILTER(History, [@Multiple]&lt;=CurrentMultiple)), COUNTROWS(History)))</code></pre></details></div></div></article><article id="p6"><p class="chapter">06 ／ 分紅與公告</p><h3>錢何時算進來？事件何時公開？</h3><div class="lesson"><figure><button type="button" class="figure-button" aria-label="放大分紅與公告截圖"><img src="media/page-6.png" width="1100" height="619" loading="lazy" alt="Power BI Desktop 實際畫面，分紅與公告"></button><figcaption>點圖放大</figcaption></figure><div><div class="flow"><span class="node">拆解派息與股價</span><span class="arrow">→</span><span class="node">看年度與逐筆</span><span class="arrow">→</span><span class="node">回查公告 PDF</span></div><p><b>何時用</b>　分析現金配息或追查公司事件。</p><p><b>讀到什麼</b>　累計稅前派息、股息率、派息次數、公告分類與原文清單</p><p><b>先核對</b>　派息以除權日歸屬，公告以披露日歸屬。近十二月股息率用每股派息除以期末實際收盤。公告為精選。</p><details><summary>公式與呼叫邏輯</summary><p><code>分紅_近十二個月股息率</code> 用 <code>REMOVEFILTERS</code> 重設日期期間，<code>EDATE</code> 回推 12 個月，最後 <code>DIVIDE</code>。</p><pre><code>分紅_近十二個月股息率 =
+			VAR LastDay = MAX(&#x27;事實_個股日行情&#x27;[交易日期])
+			VAR Price = [股價_最新收盤價]
+			VAR Dividends = CALCULATE([分紅_每股累計現金分紅], REMOVEFILTERS(&#x27;維度_日期&#x27;), &#x27;維度_日期&#x27;[報告日期]&gt;EDATE(LastDay,-12) &amp;&amp; &#x27;維度_日期&#x27;[報告日期]&lt;=LastDay)
+			RETURN IF(HASONEVALUE(&#x27;維度_上市公司&#x27;[公司鍵]) &amp;&amp; Price&gt;0, DIVIDE(Dividends,Price))</code></pre></details></div></div></article><article id="p7"><p class="chapter">07 ／ 指數基準比較</p><h3>讓兩條線從同一個起點出發</h3><div class="lesson"><figure><button type="button" class="figure-button" aria-label="放大指數基準比較截圖"><img src="media/page-7.png" width="1100" height="619" loading="lazy" alt="Power BI Desktop 實際畫面，指數基準比較"></button><figcaption>點圖放大</figcaption></figure><div><div class="flow"><span class="node">選公司與指數</span><span class="arrow">→</span><span class="node">找共同交易日</span><span class="arrow">→</span><span class="node">兩邊設為 100</span></div><p><b>何時用</b>　檢查是否跑贏合適基準，同時比較兩邊的風險。</p><p><b>讀到什麼</b>　共同走勢、區間收益、雙方最大回撤、年度收益與收益差</p><p><b>先核對</b>　價格指數 000300 與全收益 H00300 對股息處理不同。報酬率相減用百分點。</p><details><summary>公式與呼叫邏輯</summary><p><code>比較_共同起始日</code> 用 <code>ALLSELECTED</code> 取得選取範圍，以 <code>INTERSECT</code> 找交集。</p><pre><code>比較_共同起始日 =
+			VAR SelectedDates = ALLSELECTED(&#x27;維度_日期&#x27;)
+			VAR AxisYears = VALUES(&#x27;維度_日期&#x27;[報告年度])
+			VAR Dates = SelectedDates
+			VAR IndexKeys = CALCULATETABLE(VALUES(&#x27;維度_市場指數&#x27;[指數鍵]), ALLSELECTED(&#x27;維度_市場指數&#x27;))
+			VAR StockCount = HASONEVALUE(&#x27;維度_上市公司&#x27;[公司鍵])
+			VAR Stocks = CALCULATETABLE(SUMMARIZE(&#x27;事實_個股日行情&#x27;,&#x27;事實_個股日行情&#x27;[交易日期],&quot;SeriesCount&quot;,DISTINCTCOUNT(&#x27;事實_個股日行情&#x27;[公司鍵])), REMOVEFILTERS(&#x27;維度_日期&#x27;), Dates, &#x27;事實_個股日行情&#x27;[後復權收盤價] &gt; 0)
+			VAR Indexes = CALCULATETABLE(SUMMARIZE(&#x27;事實_指數日行情&#x27;,&#x27;事實_指數日行情&#x27;[交易日期],&quot;SeriesCount&quot;,DISTINCTCOUNT(&#x27;事實_指數日行情&#x27;[指數鍵])), REMOVEFILTERS(&#x27;維度_日期&#x27;), REMOVEFILTERS(&#x27;維度_市場指數&#x27;), TREATAS(IndexKeys,&#x27;維度_市場指數&#x27;[指數鍵]), Dates, &#x27;事實_指數日行情&#x27;[收盤點位] &gt; 0)
+			VAR CommonDates = INTERSECT(SELECTCOLUMNS(FILTER(Stocks,[SeriesCount]=1),&quot;TradingDate&quot;,&#x27;事實_個股日行情&#x27;[交易日期]),SELECTCOLUMNS(FILTER(Indexes,[SeriesCount]=COUNTROWS(IndexKeys)),&quot;TradingDate&quot;,&#x27;事實_指數日行情&#x27;[交易日期]))
+			RETURN IF(StockCount, MINX(CommonDates, [TradingDate]))</code></pre></details></div></div></article><article id="p8"><p class="chapter">08 ／ 基本面質量</p><h3>獲利進帳了嗎？</h3><div class="lesson"><figure><button type="button" class="figure-button" aria-label="放大基本面質量截圖"><img src="media/page-8.png" width="1100" height="619" loading="lazy" alt="Power BI Desktop 實際畫面，基本面質量"></button><figcaption>點圖放大</figcaption></figure><div><div class="flow"><span class="node">看單季營收與利潤率</span><span class="arrow">→</span><span class="node">對照滾動淨利和現金流</span></div><p><b>何時用</b>　判斷成長有沒有帶來獲利與現金，以及營收集中在哪裡。</p><p><b>讀到什麼</b>　營收、歸母淨利、ROE、負債率、資本開支、產品與地區營收</p><p><b>先核對</b>　自由現金流是估算值。經營現金流減資本開支，兩者須在同一期間。相關資料缺失時留空。</p><details><summary>公式與呼叫邏輯</summary><p><code>現金流_歷史滾動自由現金流估算</code> 取滾動四季的經營現金流和資本開支，兩者都有值才相減。</p><pre><code>現金流_歷史滾動自由現金流估算 =
+			VAR C=[歷史_滾動四季度經營現金流]
+			VAR A=[現金流_歷史滾動資本開支]
+			RETURN IF(NOT ISBLANK(C)&amp;&amp;NOT ISBLANK(A),C-A)</code></pre></details></div></div></article></section>
+<section id="lab"><h2>拖動日期，看基準怎麼改變答案</h2>
+<div class="box lab"><h3>貴州茅台 × 滬深 300 全收益</h3><p>本機模型的 12 筆觀測。各月最後共同交易日，另含首個共同基期。兩條線都從所選起點重設為 100。</p><label>起算日 <select id="base"></select></label><label>觀察到 <select id="end"></select></label><svg id="chart" viewBox="0 0 700 290" role="img" aria-label="兩條共同基期收益線"><path d="M55 146 L690 146" stroke="#bb9b5a"/><text x="25" y="146">100</text><polyline fill="none" stroke="#933d2c" stroke-width="4" points="55,146 110,158 165,131 220,134 275,168 330,196 385,251 440,167 495,193 550,214 605,147 660,106"/><polyline fill="none" stroke="#184e41" stroke-width="4" points="55,146 110,147 165,146 220,185 275,130 330,116 385,99 440,155 495,148 550,188 605,244 660,232"/></svg><output id="returns" aria-live="polite">2026-01-05 至 11-27｜茅台 +5.69%｜指數 −12.01%｜差 17.70 個百分點</output><small>磚紅：茅台後復權。墨綠：全收益指數。月末取樣用於看走勢，最大回撤須用日頻路徑。</small></div>
+<div class="grid"><div class="box"><h3>同一天，兩個報酬率</h3><div class="flow"><span class="node">1/05 起算 → +5.69%</span><span class="node">去年最後交易日起算 → +9.44%</span></div><p>終點都是 11/27。前者用共同區間，後者是年初至今（YTD）。</p></div><div class="box"><h3>四種日期，各有用途</h3><label for="datekind">選一種日期</label> <select id="datekind"><option>交易日</option><option>除權日</option><option>披露日</option><option>報告期末</option></select><p id="dateanswer" aria-live="polite">交易日 → 對齊個股、指數與估值 → 看行情與可比倍數。</p></div></div></section>
+<section id="tech"><h2>資料怎麼變成圖表</h2><div class="box">
+<div class="flow"><span class="node">CSV 資料</span><span class="arrow">→</span><span class="node">Power Query／M</span><span class="arrow">→</span><span class="node">語意模型／TMDL</span><span class="arrow">→</span><span class="node">DAX 度量值</span><span class="arrow">→</span><span class="node">PBIR 報表</span></div>
+<div class="model-row"><b>資料準備</b><span><code>data_tw</code> → 檔案來源與欄位型別 → 載入模型。<code>data_extracted</code> 為另存匯出資料。</span></div>
+<div class="model-row"><b>模型及關聯</b><span>公司、日期、指數、財報科目維度把條件傳給相應事實表。展示表處理復權、歷史軸或比較序列。</span></div>
+<div class="model-row"><b>使用者操作</b><span>切片器 → 篩選情境 → DAX 計算 → 視覺呈現。交易日期交集和「去年最後交易日」需由各度量值明確定義。</span></div>
+<div class="model-row"><b>部署</b><span>PBIP 是專案入口。Power BI Service 提供線上報表；HTML 的 iframe 載入該報表，教學實驗使用本機快照。</span></div>
+<p><b>本機驗證</b>　20 張表、5 家 A 股公司、8 個指數、23,450 筆個股日行情。行情截至 2026-11-27。磁碟模型定義有 132 個度量值、28 條關聯。</p>
+</div><div class="grid"><details><summary>資料模型、DAX 與呼叫順序</summary><dl><dt>維度表（Dimension）</dt><dd>公司或日期的分類索引。</dd><dt>事實表（Fact）</dt><dd>每筆行情、財報、公告或派息紀錄。</dd><dt>度量值（Measure）</dt><dd>查詢當下按篩選情境計算。常用 CALCULATE 改條件、ALLSELECTED 保留外部選取、DIVIDE 處理除數。</dd><dt>Power Query／M</dt><dd>匯入時讀檔、轉型、清理。來源檔變動後重新整理才會載入。</dd><dt>PBIP／PBIR／TMDL</dt><dd>PBIP 指向專案，PBIR 記錄視覺與欄位繫結，TMDL 描述資料表、關聯及 DAX。</dd><dt>自訂視覺</dt><dd>K 線視覺接收日期、開高低收與成交量；HTML Content 接收 DAX 產生的敘述或指標卡字串。</dd></dl></details>
+<details><summary>投資名詞速查</summary><dl><dt>復權（Price Adjustment）</dt><dd>調整歷史價格以處理除權息等事件，比較跨期走勢時保持同口徑。</dd><dt>PE／PB／PS</dt><dd>股價相對盈利、淨資產、營收的倍數。TTM 為近十二個月，MRQ 為最近一季。</dd><dt>ROE</dt><dd>股東權益創造獲利的效率，頁面採滾動四季。</dd><dt>回撤、波動率</dt><dd>回撤量離高點多遠，波動率量日收益變動幅度。</dd><dt>股息率、自由現金流</dt><dd>前者把每股派息對照股價，後者在此用經營現金流減資本開支估算。</dd><dt>百分點</dt><dd>兩個百分比直接相減的單位。</dd></dl></details></div>
+<details><summary>維護與驗證工作流</summary><div class="flow"><span class="node">更新 CSV</span><span class="arrow">→</span><span class="node">Desktop 重新整理</span><span class="arrow">→</span><span class="node">用 DAX 核對樣本</span><span class="arrow">→</span><span class="node">逐頁核對日期與單位</span></div><p>適用於公司研究、Power BI 教學與指標維護。產出是可追查的研究問題、日期口徑及資料證據。公告回到原文，同行比較確認業務組與共同交易日。</p><pre><code>EVALUATE ROW(
+    "公司數", COUNTROWS('維度_上市公司'),
+    "行情筆數", COUNTROWS('事實_個股日行情')
+)</code></pre><p>這段唯讀查詢回傳模型已載入的範圍。各頁下方可展開實際 DAX 定義。</p></details>
+</section>
+<section id="films"><h2>兩部影片，兩種看法</h2><div class="videos"><article><h3>八頁專案導覽</h3><video class="video" controls playsinline preload="none" poster="media/page-2.png" src="media/report-tour.mp4"><track kind="captions" srclang="zh-Hant" label="繁體中文" src="media/report-tour.vtt" default></video><p>8 分 49 秒。沿著實際畫布讀指標、案例與模型。</p><a href="media/report-tour.mp4">另開影片</a></article><article><h3>《這支股票很會講故事》</h3><video class="video" controls playsinline preload="none" poster="media/page-1.png" src="media/notebook-story.mp4"></video><p>5 分 43 秒。跟著阿晴查證兩個收盤價，影片已燒錄繁中字幕。</p><a href="media/notebook-story.mp4">另開影片</a> · <a href="media/notebook-story.vtt">字幕檔</a></article></div></section>
+<section id="live"><h2>打開線上 Power BI 報表</h2><p>這是你提供的線上報表。載入後可在報表內操作。畫面或資料期若有差異，以線上版當下情況為準。</p><p><a href="https://app.powerbi.com/view?r=eyJrIjoiYzI0MDMzZjktOTliMy00YmRhLWE0ZmUtOGFkZmQ4MjNiYjI4IiwidCI6IjE2ZGVlZGU4LTc5ZTktNGUzMy05OWU2LTlkOGQzOTQyZDc5NiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener">另開 Power BI 原始連結 ↗</a></p><iframe title="PowerBI上市公司投資分析" src="https://app.powerbi.com/view?r=eyJrIjoiYzI0MDMzZjktOTliMy00YmRhLWE0ZmUtOGFkZmQ4MjNiYjI4IiwidCI6IjE2ZGVlZGU4LTc5ZTktNGUzMy05OWU2LTlkOGQzOTQyZDc5NiIsImMiOjEwfQ%3D%3D" loading="lazy" allowfullscreen></iframe></section>
+<section class="credit"><h2>資料與素材</h2><p>本機 PBIP／PBIR、TMDL、Power BI Desktop 擷取畫面及唯讀 DAX 查詢。配樂 Clean Soul，Kevin MacLeod，經剪接及混音。導覽音效來自 Mixkit。</p><p><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300033">原曲</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://mixkit.co/license/">Mixkit 授權</a></p></section></main>
+<dialog id="viewer" aria-label="報表截圖放大"><form method="dialog"><button class="chip">關閉</button></form><img id="zoomed" alt=""></dialog>
+<script>
+'use strict';
+const dialog=document.querySelector('#viewer'), zoomed=document.querySelector('#zoomed');
+document.querySelectorAll('.figure-button').forEach(button=>button.addEventListener('click',()=>{const img=button.querySelector('img');zoomed.src=img.src;zoomed.alt=img.alt;dialog.showModal()}));
+const labels=['01/05','01/30','02/27','03/31','04/30','05/29','06/30','07/31','08/31','09/30','10/30','11/27'];
+const series=[[100,98.25,102.04,101.68,97.11,92.99,85.1,96.95,93.29,90.35,99.93,105.69],[100,99.88,100.04,94.51,102.21,104.19,106.61,98.70,99.70,94.13,86.27,87.99]];
+const start=document.querySelector('#base'),end=document.querySelector('#end'),chart=document.querySelector('#chart'),returns=document.querySelector('#returns');
+labels.forEach((d,i)=>{start.add(new Option(d,i));end.add(new Option(d,i))});end.value='11';
+function draw(changed){let a=+start.value,b=+end.value;if(a>=b){if(changed===start){a=Math.min(10,a);b=a+1}else{b=Math.max(1,b);a=b-1}start.value=a;end.value=b}
+const lines=series.map(s=>s.slice(a,b+1).map(v=>100*v/s[a]));const low=Math.floor(Math.min(100,...lines.flat())/5)*5-3,hi=Math.ceil(Math.max(100,...lines.flat())/5)*5+3;
+const y=v=>238-(v-low)*190/(hi-low),x=i=>63+602*i/(b-a);
+chart.innerHTML=[low+3,100,hi-3].map(v=>'<line x1="63" x2="665" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#c8b697"/><text x="18" y="'+(y(v)+4)+'" fill="#26382f">'+v+'</text>').join('')+lines.map((v,j)=>'<polyline fill="none" stroke="'+['#933d2c','#184e41'][j]+'" stroke-width="4" points="'+v.map((n,i)=>x(i)+','+y(n)).join(' ')+'"/>').join('')+'<text x="62" y="272">'+labels[a]+'</text><text x="625" y="272">'+labels[b]+'</text>';
+const [p,q]=lines.map(v=>v.at(-1)-100),f=n=>(n>0?'+':'')+n.toFixed(2);
+returns.textContent='2026 '+labels[a]+' → '+labels[b]+'｜茅台 '+f(p)+'%｜指數 '+f(q)+'%｜差 '+f(p-q)+' 個百分點';}
+start.addEventListener('change',()=>draw(start));end.addEventListener('change',()=>draw(end));draw();
+const examples={'交易日':'交易日 → 對齊個股、指數與估值 → 看行情與可比倍數。','除權日':'除權日 → 歸屬已實施派息 → 算期間每股分紅。','披露日':'披露日 → 找公司正式公告 → 追查事件原文。','報告期末':'報告期末 → 對齊損益、資產與現金流 → 讀季度或滾動四季。'};
+document.querySelector('#datekind').addEventListener('change',e=>document.querySelector('#dateanswer').textContent=examples[e.target.value]);
+</script></body></html>
